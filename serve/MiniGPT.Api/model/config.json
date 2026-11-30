@@ -1,0 +1,11 @@
+{
+  "vocab_size": 65,
+  "block_size": 128,
+  "n_layer": 4,
+  "n_head": 6,
+  "n_embd": 192,
+  "dropout": 0.1,
+  "n_params": 1816896,
+  "train_step": 1500,
+  "val_loss": 1.7189807891845703
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+checkpoints*/
+data/*.bin
+bin/
+obj/
+*.user
+.vs/
+data/input.txt
