@@ -76,6 +76,10 @@ character model, which is the honest limit of this size.
 
 ## Run it
 
+The trained model is included in `serve/MiniGPT.Api/model/`, so to try it without training you only
+need the [.NET 10 SDK](https://dotnet.microsoft.com/download): run step 2 and open the page.
+Step 1 retrains the model from scratch (the corpus is downloaded automatically).
+
 ```powershell
 # 1. Python side
 pip install -r requirements.txt
