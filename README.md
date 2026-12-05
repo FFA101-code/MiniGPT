@@ -104,6 +104,20 @@ python train/parity_check.py --url http://localhost:5150
 | GET | `/api/generate/stream?prompt=…` | Server-Sent Events, one token per event |
 | GET | `/api/debug/logits?text=…` | raw last-position logits (used by the parity test) |
 
+## Tests
+
+```bash
+dotnet test serve/MiniGPT.Tests     # 17 xUnit tests
+pip install pytest && pytest tests  # 8 pytest tests
+```
+
+- **.NET (xUnit):** tokenizer round trip and unknown characters, top-k and temperature sampling,
+  seeded sampling is repeatable, and end-to-end generation against the real exported ONNX model
+  (prompt longer than the context window, empty prompt, same seed gives the same text).
+- **Python (pytest):** output shapes, attention is causal (changing a later token does not change
+  earlier logits), weight tying, untrained loss is close to `ln(vocab)`, one optimizer step lowers
+  the loss, and the default config matches the exported model's parameter count.
+
 ## Design notes
 
 - **Attention is written by hand** (`CausalSelfAttention`): one fused QKV
